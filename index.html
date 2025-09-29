@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Al Habib Pharmacy — Strategic Partnership Invitation</title>
+<style>
+:root {
+    --brand-primary: #247e38;
+    --brand-secondary: #3aa157;
+    --accent: #5cc97d;
+    --muted: #5d7667;
+    --surface: #f4faf4;
+    --text: #1f2a44;
+    --divider: rgba(36, 126, 56, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(180deg, rgba(244, 250, 244, 1), rgba(255, 255, 255, 1));
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(18px, 3vw, 36px);
+}
+
+.invitation-wrapper {
+    width: min(980px, 100%);
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 42px 88px -48px rgba(36, 126, 56, 0.45);
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.invitation-card {
+    display: grid;
+    gap: clamp(22px, 3vw, 32px);
+}
+
+header {
+    display: flex;
+    gap: clamp(16px, 2.4vw, 28px);
+    align-items: center;
+}
+
+.brand-mark {
+    width: clamp(78px, 9vw, 104px);
+    height: clamp(78px, 9vw, 104px);
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: 0.02em;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    font-weight: 700;
+}
+
+.header-text p {
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.7vw, 1.05rem);
+}
+
+.hero {
+    display: grid;
+    gap: clamp(20px, 2.6vw, 32px);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    padding: clamp(18px, 2.4vw, 30px);
+    background: linear-gradient(135deg, rgba(36, 126, 56, 0.08), rgba(58, 161, 87, 0.2));
+    border-radius: 20px;
+}
+
+.hero .highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.highlight span {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.highlight strong {
+    font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+    font-weight: 600;
+}
+
+.event-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.meta-block {
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.meta-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(36, 126, 56, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-primary);
+}
+
+.meta-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.meta-content h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.meta-content p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 20px;
+    background: rgba(92, 201, 125, 0.12);
+    border-radius: 18px;
+    align-items: center;
+}
+
+.input-row label {
+    font-weight: 500;
+}
+
+.input-row input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(36, 126, 56, 0.25);
+    font: inherit;
+    color: inherit;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.supplier-name {
+    margin-top: 6px;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+.supplier-name strong {
+    color: var(--brand-primary);
+}
+
+.vision-mission {
+    margin: 10px 0 0;
+    padding: clamp(22px, 3vw, 34px);
+    border-radius: 20px;
+    border: 1px solid var(--divider);
+    background: linear-gradient(135deg, rgba(36, 126, 56, 0.08), rgba(92, 201, 125, 0.16));
+    display: grid;
+    gap: clamp(18px, 2.4vw, 28px);
+    box-shadow: 0 22px 48px -36px rgba(36, 126, 56, 0.45);
+}
+
+.vision-mission h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    font-weight: 600;
+}
+
+.vision-mission-grid {
+    display: grid;
+    gap: clamp(16px, 2vw, 24px);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.vision-mission-block h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--brand-primary);
+}
+
+.vision-mission-block p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.agenda {
+    margin-top: 28px;
+    display: grid;
+    gap: 16px;
+}
+
+.agenda h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+}
+
+.agenda-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.agenda-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--divider);
+    align-items: center;
+}
+
+.agenda-item-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(92, 201, 125, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+
+.agenda-item-content h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.agenda-item-content p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.agenda-item-content ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.5;
+    list-style: disc;
+}
+
+.agenda-item-content ul li + li {
+    margin-top: 4px;
+}
+
+.agenda-item-content ul ul {
+    margin-top: 4px;
+    list-style: circle;
+    padding-left: 18px;
+}
+
+.closing-note {
+    margin-top: 32px;
+    padding-top: 26px;
+    border-top: 1px dashed var(--divider);
+    display: grid;
+    gap: 16px;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.cta-buttons button {
+    flex: 1;
+    min-width: 180px;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: inherit;
+}
+
+.cta-buttons button.busy {
+    cursor: progress;
+    opacity: 0.8;
+}
+
+.cta-primary {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    color: #fff;
+    box-shadow: 0 12px 28px -16px rgba(36, 126, 56, 0.6);
+}
+
+.cta-secondary {
+    background: rgba(92, 201, 125, 0.16);
+    color: var(--accent);
+}
+
+.cta-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 32px -24px rgba(36, 126, 56, 0.72);
+}
+
+.cta-buttons button:active {
+    transform: translateY(0);
+}
+
+.footer-note {
+    margin-top: 12px;
+    font-size: 0.86rem;
+    color: var(--muted);
+}
+
+.stroke-icon {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-dot {
+    fill: currentColor;
+}
+
+@media (max-width: 720px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .brand-mark {
+        width: 64px;
+        height: 64px;
+    }
+
+    .cta-buttons button {
+        flex: 1 1 100%;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        padding: 0;
+    }
+
+    .invitation-wrapper {
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .invitation-card {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    [data-export-hidden="true"] {
+        display: none !important;
+    }
+}
+</style>
+</head>
+<body>
+<div class="invitation-wrapper">
+    <article class="invitation-card" id="invitation-card">
+        <header>
+            <div class="brand-mark" aria-hidden="true">AH</div>
+            <div class="header-text">
+                <h1>Al Habib Pharmacy &mdash; Mom & Baby Division</h1>
+                <p>Baby Nutrition Department</p>
+                <p>Official Supplier Partnership Meeting Invitation</p>
+            </div>
+        </header>
+
+        <section class="hero" aria-label="Meeting overview">
+            <div class="highlight">
+                <span>Meeting Focus</span>
+                <strong>Strategic Joint Planning Session</strong>
+                <p>Strengthening collaboration on baby nutrition solutions and aligning on future growth plans.</p>
+            </div>
+            <div class="highlight">
+                <span>Venue</span>
+                <strong>Al Habib Head Office, Riyadh</strong>
+            </div>
+        </section>
+
+        <div class="event-meta" aria-label="Meeting hosts">
+            <div class="meta-block">
+                <div class="meta-icon" aria-hidden="true">
+                    <svg class="stroke-icon" viewBox="0 0 24 24">
+                        <path d="M2 11l10-6 10 6-10 6z"></path>
+                        <path d="M2 17l10 6 10-6"></path>
+                        <path d="M2 11l10 6 10-6"></path>
+                    </svg>
+                </div>
+                <div class="meta-content">
+                    <h3>Meeting Hosts</h3>
+                    <p>Mom &amp; Baby Category Manager · Purchasing Manager · Purchasing Director</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-row" aria-label="Supplier name input" data-export-hidden="true">
+            <label for="supplierName">Supplier Name</label>
+            <input type="text" id="supplierName" placeholder="Enter supplier name" aria-describedby="supplierName-help" autocomplete="organization" />
+        </div>
+        <p id="supplierName-help" class="footer-note" data-export-hidden="true">
+            The name you enter will appear instantly in the invitation preview and on the downloadable agenda.
+        </p>
+
+        <p class="supplier-name" aria-live="polite">
+            Dear <strong id="supplierNameDisplay">Valued Partner</strong>,
+        </p>
+        <p>
+            At Al Habib Pharmacy, we are constantly seeking partners who share our dedication to excellence in the baby nutrition category. Your company's reputation for quality and innovation has come to our attention, and we believe there is a strong potential for a powerful, mutually beneficial collaboration.
+        </p>
+        <p>
+            To explore this opportunity further, we would be delighted to invite you to a formal <strong>Strategic Partnership Kick-off Meeting</strong> to discuss how we can align our goals and build a prosperous future together.
+        </p>
+
+        <section class="vision-mission" aria-label="Vision and mission">
+            <h2>Vision &amp; Mission</h2>
+            <div class="vision-mission-grid">
+                <div class="vision-mission-block">
+                    <h3>Our Vision</h3>
+                    <p>To be the most trusted partner for every family's journey, empowering parents with the highest quality products and compassionate support from pregnancy through early childhood.</p>
+                </div>
+                <div class="vision-mission-block">
+                    <h3>Our Mission</h3>
+                    <p>To deliver safe, affordable, and scientifically advanced nutrition for infants and toddlers by partnering with trusted, committed, profitable, innovative suppliers. Together, we build strong, lasting collaborations that drive sustainable growth, thriving businesses, and achieve the shared goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="agenda" aria-label="Meeting agenda">
+            <h2>Agenda Highlights</h2>
+            <ul class="agenda-items">
+                <li class="agenda-item">
+                    <div class="agenda-item-icon" aria-hidden="true">1</div>
+                    <div class="agenda-item-content">
+                        <h3>Welcome &amp; Partnership Vision</h3>
+                        <ul>
+                            <li>Introduction to Al Habib Pharmacy&rsquo;s growth vision.</li>
+                            <li>Review of baby nutrition formula market in KSA and category performance.</li>
+                            <li>Partnership to strengthen brand presence and shopper engagement.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="agenda-item">
+                    <div class="agenda-item-icon" aria-hidden="true">2</div>
+                    <div class="agenda-item-content">
+                        <h3>Category &amp; Shopper Insights</h3>
+                        <ul>
+                            <li>Key shopper trends in the Saudi market.</li>
+                            <li>Opportunities to expand reach both in-store and online.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="agenda-item">
+                    <div class="agenda-item-icon" aria-hidden="true">3</div>
+                    <div class="agenda-item-content">
+                        <h3>Promotional Collaboration</h3>
+                        <ul>
+                            <li>Annual promotional calendar (monthly, seasonal, Ramadan, etc.).</li>
+                            <li>Supplier-led discounts, bundles, and sampling.</li>
+                            <li>Exclusive packs and promo SKUs.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="agenda-item">
+                    <div class="agenda-item-icon" aria-hidden="true">4</div>
+                    <div class="agenda-item-content">
+                        <h3>Marketing, Visibility &amp; Growth</h3>
+                        <ul>
+                            <li>Supplier-driven digital campaigns, influencer activities, and online banners.</li>
+                            <li>In-store branding: end caps, stands, shelf talkers, posters.</li>
+                            <li>Joint events &amp; health awareness initiatives.</li>
+                            <li>
+                                Leveraging marketing and visibility to drive:
+                                <ul>
+                                    <li>Higher shopper traffic.</li>
+                                    <li>Category uplift.</li>
+                                    <li>Improved profitability for both sides.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="agenda-item">
+                    <div class="agenda-item-icon" aria-hidden="true">5</div>
+                    <div class="agenda-item-content">
+                        <h3>Innovation &amp; Engagement</h3>
+                        <ul>
+                            <li>Product activations, trials, and shopper education.</li>
+                            <li>Exclusive launches &amp; bundle concepts.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="agenda-item">
+                    <div class="agenda-item-icon" aria-hidden="true">6</div>
+                    <div class="agenda-item-content">
+                        <h3>Operational Coordination</h3>
+                        <ul>
+                            <li>Align logistics &amp; delivery with promotions.</li>
+                            <li>Ensure stock availability during campaigns.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="closing-note" aria-label="Closing remarks">
+            <p>We look forward to welcoming you in person and unlocking new growth chapters together for families who trust Al Habib Pharmacy.</p>
+            <div class="cta-buttons" data-export-hidden="true">
+                <button class="cta-primary" id="downloadPdf">
+                    <span class="icon-wrap" aria-hidden="true">
+                        <svg class="stroke-icon" viewBox="0 0 24 24">
+                            <path d="M12 3v12"></path>
+                            <path d="M7 10l5 5 5-5"></path>
+                            <path d="M5 19h14"></path>
+                        </svg>
+                    </span>
+                    <span>Download Invitation &amp; Agenda (PDF)</span>
+                </button>
+                <button class="cta-secondary" id="printInvite">
+                    <span class="icon-wrap" aria-hidden="true">
+                        <svg class="stroke-icon" viewBox="0 0 24 24">
+                            <path d="M6 9V4h12v5"></path>
+                            <path d="M6 14H4v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3h-2"></path>
+                            <path d="M6 14h12v7H6z"></path>
+                            <circle class="icon-dot" cx="18" cy="12" r="1"></circle>
+                        </svg>
+                    </span>
+                    <span>Print a Copy</span>
+                </button>
+            </div>
+            <p class="footer-note">Need to adjust any details? Update the text fields above and generate a fresh copy instantly.</p>
+        </section>
+    </article>
+</div>
+
+<script>
+(function () {
+    var supplierNameInput = document.getElementById('supplierName');
+    var supplierNameDisplay = document.getElementById('supplierNameDisplay');
+    var downloadButton = document.getElementById('downloadPdf');
+    var printButton = document.getElementById('printInvite');
+    var invitationCard = document.getElementById('invitation-card');
+    var defaultDownloadMarkup = downloadButton ? downloadButton.innerHTML : '';
+
+    if (!supplierNameInput || !supplierNameDisplay || !downloadButton || !printButton || !invitationCard) {
+        console.error('Invitation page initialization failed: missing required elements.');
+        return;
+    }
+
+    if (typeof window.TextEncoder === 'undefined') {
+        window.TextEncoder = function TextEncoder() {};
+        window.TextEncoder.prototype.encode = function (text) {
+            var length = text.length;
+            var encoded = new Uint8Array(length);
+            for (var i = 0; i < length; i += 1) {
+                encoded[i] = text.charCodeAt(i) & 0xff;
+            }
+            return encoded;
+        };
+    }
+
+    var sanitizeFileName = function (name) {
+        return (name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'valued_partner');
+    };
+
+    var escapePdfText = function (text) {
+        return text.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+    };
+
+    var approximateLineWidth = function (text, fontSize) {
+        var averageCharWidth = fontSize * 0.53;
+        return text.length * averageCharWidth;
+    };
+
+    var wrapText = function (text, fontSize, maxWidth) {
+        var words = text.split(/\s+/);
+        var lines = [];
+        var currentLine = '';
+
+        for (var i = 0; i < words.length; i += 1) {
+            var word = words[i];
+            var candidate = currentLine ? currentLine + ' ' + word : word;
+            if (approximateLineWidth(candidate, fontSize) <= maxWidth || !currentLine) {
+                currentLine = candidate;
+            } else {
+                lines.push(currentLine);
+                currentLine = word;
+            }
+        }
+
+        if (currentLine) {
+            lines.push(currentLine);
+        }
+
+        return lines;
+    };
+
+    var createInvitationPdf = function (supplierName) {
+        var pageWidth = 595.28;
+        var pageHeight = 841.89;
+        var margin = 48;
+        var contentWidth = pageWidth - margin * 2;
+
+        var colors = {
+            primary: [0x24 / 255, 0x7e / 255, 0x38 / 255],
+            secondary: [0x3a / 255, 0xa1 / 255, 0x57 / 255],
+            accent: [0x5c / 255, 0xc9 / 255, 0x7d / 255],
+            text: [31 / 255, 42 / 255, 68 / 255],
+            muted: [93 / 255, 118 / 255, 103 / 255],
+            surface: [244 / 255, 250 / 255, 244 / 255],
+            hero: [230 / 255, 244 / 255, 234 / 255],
+            white: [1, 1, 1]
+        };
+
+        var agendaItems = [
+            {
+                title: 'Welcome & Partnership Vision',
+                points: [
+                    'Introduction to Al Habib Pharmacy\'s growth vision.',
+                    'Review of baby nutrition formula market in KSA and category performance.',
+                    'Partnership to strengthen brand presence and shopper engagement.'
+                ]
+            },
+            {
+                title: 'Category & Shopper Insights',
+                points: [
+                    'Key shopper trends in the Saudi market.',
+                    'Opportunities to expand reach both in-store and online.'
+                ]
+            },
+            {
+                title: 'Promotional Collaboration',
+                points: [
+                    'Annual promotional calendar (monthly, seasonal, Ramadan, etc.).',
+                    'Supplier-led discounts, bundles, and sampling.',
+                    'Exclusive packs and promo SKUs.'
+                ]
+            },
+            {
+                title: 'Marketing, Visibility & Growth',
+                points: [
+                    'Supplier-driven digital campaigns, influencer activities, and online banners.',
+                    'In-store branding: end caps, stands, shelf talkers, posters.',
+                    'Joint events & health awareness initiatives.',
+                    {
+                        text: 'Leveraging marketing and visibility to drive:',
+                        subpoints: [
+                            'Higher shopper traffic.',
+                            'Category uplift.',
+                            'Improved profitability for both sides.'
+                        ]
+                    }
+                ]
+            },
+            {
+                title: 'Innovation & Engagement',
+                points: [
+                    'Product activations, trials, and shopper education.',
+                    'Exclusive launches & bundle concepts.'
+                ]
+            },
+            {
+                title: 'Operational Coordination',
+                points: [
+                    'Align logistics & delivery with promotions.',
+                    'Ensure stock availability during campaigns.'
+                ]
+            }
+        ];
+
+        var pages = [];
+        var currentPageStream = null;
+
+        var beginPage = function () {
+            currentPageStream = [];
+            pages.push(currentPageStream);
+        };
+
+        var switchToPage = function (index) {
+            currentPageStream = pages[index];
+        };
+
+        var push = function (line) {
+            if (!currentPageStream) {
+                beginPage();
+            }
+            currentPageStream.push(line);
+        };
+
+        var setFillColor = function (color) {
+            push(color[0].toFixed(3) + ' ' + color[1].toFixed(3) + ' ' + color[2].toFixed(3) + ' rg');
+        };
+        var setStrokeColor = function (color) {
+            push(color[0].toFixed(3) + ' ' + color[1].toFixed(3) + ' ' + color[2].toFixed(3) + ' RG');
+        };
+
+        var drawRect = function (x, y, width, height, fillColor, strokeColor) {
+            push('q');
+            if (fillColor) {
+                setFillColor(fillColor);
+            }
+            if (strokeColor) {
+                setStrokeColor(strokeColor);
+            }
+            push(x.toFixed(2) + ' ' + y.toFixed(2) + ' ' + width.toFixed(2) + ' ' + height.toFixed(2) + ' re');
+            if (fillColor && strokeColor) {
+                push('B');
+            } else if (fillColor) {
+                push('f');
+            } else if (strokeColor) {
+                push('S');
+            }
+            push('Q');
+        };
+
+        var drawCircle = function (cx, cy, radius, fillColor, strokeColor) {
+            var kappa = 0.5522847498;
+            var control = radius * kappa;
+            push('q');
+            if (fillColor) {
+                setFillColor(fillColor);
+            }
+            if (strokeColor) {
+                setStrokeColor(strokeColor);
+            }
+            var moveX = (cx + radius).toFixed(2);
+            var moveY = cy.toFixed(2);
+            push(moveX + ' ' + moveY + ' m');
+            push(
+                (cx + radius).toFixed(2) + ' ' + (cy + control).toFixed(2) + ' ' + (cx + control).toFixed(2) + ' ' + (cy + radius).toFixed(2) + ' ' + cx.toFixed(2) + ' ' + (cy + radius).toFixed(2) + ' c'
+            );
+            push(
+                (cx - control).toFixed(2) + ' ' + (cy + radius).toFixed(2) + ' ' + (cx - radius).toFixed(2) + ' ' + (cy + control).toFixed(2) + ' ' + (cx - radius).toFixed(2) + ' ' + cy.toFixed(2) + ' c'
+            );
+            push(
+                (cx - radius).toFixed(2) + ' ' + (cy - control).toFixed(2) + ' ' + (cx - control).toFixed(2) + ' ' + (cy - radius).toFixed(2) + ' ' + cx.toFixed(2) + ' ' + (cy - radius).toFixed(2) + ' c'
+            );
+            push(
+                (cx + control).toFixed(2) + ' ' + (cy - radius).toFixed(2) + ' ' + (cx + radius).toFixed(2) + ' ' + (cy - control).toFixed(2) + ' ' + (cx + radius).toFixed(2) + ' ' + cy.toFixed(2) + ' c'
+            );
+            if (fillColor && strokeColor) {
+                push('B');
+            } else if (fillColor) {
+                push('f');
+            } else if (strokeColor) {
+                push('S');
+            }
+            push('Q');
+        };
+
+        var drawText = function (text, fontRef, fontSize, x, y, color) {
+            var fill = color || colors.text;
+            setFillColor(fill);
+            push('BT');
+            push('/F' + fontRef + ' ' + fontSize.toFixed(2) + ' Tf');
+            push('1 0 0 1 ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' Tm');
+            push('(' + escapePdfText(text) + ') Tj');
+            push('ET');
+        };
+
+        var drawParagraph = function (text, fontRef, fontSize, x, startY, lineHeight, maxWidth, color) {
+            var segments = String(text).split(/\r?\n/);
+            var cursorY = startY;
+            for (var s = 0; s < segments.length; s += 1) {
+                var segment = segments[s];
+                var lines = wrapText(segment, fontSize, maxWidth);
+                if (lines.length === 0) {
+                    cursorY -= lineHeight;
+                    continue;
+                }
+                for (var i = 0; i < lines.length; i += 1) {
+                    drawText(lines[i], fontRef, fontSize, x, cursorY, color);
+                    cursorY -= lineHeight;
+                }
+            }
+            return cursorY;
+        };
+
+        var drawBulletList = function (items, fontRef, fontSize, startX, startY, lineHeight, maxWidth, color, level) {
+            if (!items || !items.length) {
+                return startY;
+            }
+            var cursorY = startY;
+            var indentPerLevel = 18;
+            var bulletGap = 8;
+            var bulletFontRef = fontRef;
+            var bulletColor = color || colors.text;
+            var textColor = color || colors.text;
+            var currentLevel = typeof level === 'number' ? level : 0;
+
+            for (var i = 0; i < items.length; i += 1) {
+                var entry = items[i];
+                var text = '';
+                var subpoints = null;
+
+                if (typeof entry === 'string') {
+                    text = entry;
+                } else if (entry && typeof entry === 'object') {
+                    text = entry.text || '';
+                    subpoints = entry.subpoints || [];
+                } else {
+                    continue;
+                }
+
+                var bulletX = startX + currentLevel * indentPerLevel;
+                var textX = bulletX + bulletGap;
+                var effectiveWidth = maxWidth - (textX - startX);
+                if (effectiveWidth < 40) {
+                    effectiveWidth = 40;
+                }
+
+                var lines = wrapText(text, fontSize, effectiveWidth);
+                if (!lines.length) {
+                    lines = [''];
+                }
+
+                var lineY = cursorY;
+                drawText('-', bulletFontRef, fontSize, bulletX, lineY, bulletColor);
+                drawText(lines[0], fontRef, fontSize, textX, lineY, textColor);
+
+                for (var j = 1; j < lines.length; j += 1) {
+                    lineY -= lineHeight;
+                    drawText(lines[j], fontRef, fontSize, textX, lineY, textColor);
+                }
+
+                lineY -= lineHeight;
+
+                if (subpoints && subpoints.length) {
+                    lineY = drawBulletList(subpoints, fontRef, fontSize, startX, lineY, lineHeight, maxWidth, color, currentLevel + 1);
+                }
+
+                cursorY = lineY;
+            }
+
+            return cursorY;
+        };
+
+        var drawCenteredParagraphLines = function (lines, fontRef, fontSize, centerX, startY, lineHeight, color) {
+            var cursorY = startY;
+            for (var i = 0; i < lines.length; i += 1) {
+                var line = lines[i];
+                var width = approximateLineWidth(line, fontSize);
+                var lineX = centerX - width / 2;
+                drawText(line, fontRef, fontSize, lineX, cursorY, color);
+                cursorY -= lineHeight;
+            }
+            return cursorY;
+        };
+
+        var headerHeight = 54;
+        var initializePage = function () {
+            drawRect(margin, margin, contentWidth, pageHeight - margin * 2, colors.surface, null);
+            drawRect(margin, pageHeight - margin - headerHeight, contentWidth, headerHeight, colors.primary, null);
+            drawText('Al Habib Pharmacy — Mom & Baby Division', 1, 18, margin + 24, pageHeight - margin - 18, colors.white);
+            drawText('Baby Nutrition Department', 2, 12, margin + 24, pageHeight - margin - 34, colors.white);
+            return pageHeight - margin - headerHeight - 12;
+        };
+
+        beginPage();
+        var currentY = initializePage();
+
+        var heroCenterX = margin + contentWidth / 2;
+        var drawCenteredText = function (text, fontRef, fontSize, y, color) {
+            var widthEstimate = approximateLineWidth(text, fontSize);
+            var startX = heroCenterX - widthEstimate / 2;
+            drawText(text, fontRef, fontSize, startX, y, color);
+        };
+        var heroTaglineText = 'Collaborating to elevate baby nutrition leadership across the Kingdom Saudi Arabia.';
+
+        var venueCardWidth = 190;
+        var venueCardHeight = 50;
+        var venueCardX = margin + contentWidth - venueCardWidth - 20;
+        var venueCardTop = currentY - 6;
+        var venueCardY = venueCardTop - venueCardHeight;
+        drawRect(venueCardX, venueCardY, venueCardWidth, venueCardHeight, colors.white, colors.accent);
+        drawText('Venue', 2, 10.5, venueCardX + 14, venueCardY + venueCardHeight - 12, colors.accent);
+        drawParagraph(
+            'Al Habib Head Office, Riyadh',
+            1,
+            10.5,
+            venueCardX + 14,
+            venueCardY + venueCardHeight - 26,
+            13.5,
+            venueCardWidth - 28,
+            colors.primary
+        );
+
+        var heroTextY = venueCardY - 24;
+        drawCenteredText('2026 Strategic Partnership Growth Plan meeting', 1, 18, heroTextY, colors.primary);
+        heroTextY -= 26;
+        var heroParagraphWidth = contentWidth - 96;
+        var heroParagraphX = heroCenterX - heroParagraphWidth / 2;
+        heroTextY = drawParagraph(
+            'Co-create 2026 growth strategies, accelerate innovation, and strengthen in-store and online activation excellence.',
+            2,
+            11.5,
+            heroParagraphX,
+            heroTextY,
+            15,
+            heroParagraphWidth,
+            colors.muted
+        );
+
+    var heroBottomY = Math.min(heroTextY, venueCardY);
+    currentY = heroBottomY - 12;
+
+        var metaBlocks = [
+            {
+                title: 'Meeting Hosts',
+                description: 'Mom & Baby Category Manager · Purchasing Manager · Purchasing Director'
+            }
+        ];
+
+    var blockGap = 8;
+    var blockWidth = (contentWidth - 40 - blockGap * (metaBlocks.length - 1)) / metaBlocks.length;
+    var blockHeight = 70;
+        var blockY = currentY - blockHeight;
+
+        for (var j = 0; j < metaBlocks.length; j += 1) {
+            var block = metaBlocks[j];
+            var blockX = margin + 20 + j * (blockWidth + blockGap);
+            drawRect(blockX, blockY, blockWidth, blockHeight, colors.white, colors.accent);
+            drawText('Hosted by', 2, 9.5, blockX + 14, blockY + blockHeight - 12, colors.accent);
+            drawText(block.title, 1, 12, blockX + 14, blockY + blockHeight - 26, colors.primary);
+            drawParagraph(block.description, 2, 10.5, blockX + 14, blockY + blockHeight - 42, 13.5, blockWidth - 28, colors.muted);
+        }
+
+        currentY = blockY - 18;
+
+        var taglineFontSize = 12;
+        var taglineLineHeight = 17;
+        var taglineMaxWidth = contentWidth - 140;
+        var taglineLines = wrapText(heroTaglineText, taglineFontSize, taglineMaxWidth);
+        var taglineBlockHeight = taglineLines.length > 1 ? (taglineLines.length - 1) * taglineLineHeight : 0;
+        var taglineCenterY = margin + (pageHeight - margin * 2) / 2;
+        var taglineStartY = currentY - 18;
+        if (taglineStartY > currentY - 10) {
+            taglineStartY = currentY - 10;
+        }
+        var taglineBottomBaseline = taglineStartY - taglineBlockHeight;
+        var taglineBottomLimit = margin + 78;
+        if (taglineBottomBaseline < taglineBottomLimit) {
+            var adjustDelta = taglineBottomLimit - taglineBottomBaseline;
+            taglineStartY += adjustDelta;
+            taglineBottomBaseline += adjustDelta;
+        }
+        drawCenteredParagraphLines(taglineLines, 2, taglineFontSize, heroCenterX, taglineStartY, taglineLineHeight, colors.accent);
+        currentY = taglineBottomBaseline - 26;
+
+        var greeting = 'Dear ' + supplierName + ',';
+        drawText(greeting, 1, 15, margin + 28, currentY, colors.primary);
+        currentY -= 22;
+        currentY = drawParagraph(
+            'At Al Habib Pharmacy, we are constantly seeking partners who share our dedication to excellence in the baby nutrition category. Your company\'s reputation for quality and innovation has come to our attention, and we believe there is a strong potential for a powerful, mutually beneficial collaboration.',
+            2,
+            12,
+            margin + 28,
+            currentY,
+            17,
+            contentWidth - 56,
+            colors.text
+        );
+
+    currentY -= 8;
+        currentY = drawParagraph(
+            'To explore this opportunity further, we would be delighted to invite you to a formal Strategic Partnership Kick-off Meeting to discuss how we can align our goals and build a prosperous future together.',
+            2,
+            12,
+            margin + 28,
+            currentY,
+            17,
+            contentWidth - 56,
+            colors.text
+        );
+
+    currentY -= 10;
+        drawText('Our Vision', 1, 15, margin + 28, currentY, colors.primary);
+        drawRect(margin + 28, currentY - 8, 50, 1.5, colors.accent, null);
+    currentY -= 14;
+        currentY = drawParagraph(
+            'To be the most trusted partner for every family\'s journey, empowering parents with the highest quality products and compassionate support from pregnancy through early childhood.',
+            2,
+            11.5,
+            margin + 28,
+            currentY,
+            16,
+            contentWidth - 56,
+            colors.text
+        );
+
+    currentY -= 30;
+        drawText('Our Mission', 1, 15, margin + 28, currentY, colors.primary);
+        drawRect(margin + 28, currentY - 8, 58, 1.5, colors.accent, null);
+        currentY -= 22;
+        currentY = drawParagraph(
+            'To deliver safe, affordable, and scientifically advanced nutrition for infants and toddlers by partnering with trusted, committed, profitable, innovative suppliers. Together, we build strong, lasting collaborations that drive sustainable growth, thriving businesses, and achieve the shared goals.',
+            2,
+            11.5,
+            margin + 28,
+            currentY,
+            16,
+            contentWidth - 56,
+            colors.text
+        );
+
+        beginPage();
+    currentY = initializePage();
+    currentY -= 40;
+        drawText('Agenda Highlights', 1, 15, margin + 28, currentY, colors.primary);
+        drawRect(margin + 28, currentY - 8, 68, 1.5, colors.accent, null);
+        currentY -= 22;
+
+        for (var k = 0; k < agendaItems.length; k += 1) {
+            var item = agendaItems[k];
+            var titleFontSize = 12.5;
+            var bulletRadius = 3;
+            var bulletCenterX = margin + 34;
+            var bulletBaselineOffset = titleFontSize * -0.32;
+            var bulletCenterY = currentY - bulletBaselineOffset;
+            drawCircle(bulletCenterX, bulletCenterY, bulletRadius, colors.accent, null);
+            var titleX = bulletCenterX + bulletRadius + 6;
+            drawText(item.title, 1, titleFontSize, titleX, currentY, colors.primary);
+            currentY -= 18;
+            currentY = drawBulletList(
+                item.points,
+                2,
+                11,
+                titleX,
+                currentY,
+                15,
+                contentWidth - (titleX - margin),
+                colors.muted,
+                0
+            );
+            currentY -= 6;
+        }
+
+        currentY -= 8;
+        var closingMessage = 'We look forward to welcoming you and co-creating the next chapter of growth. By uniting the trusted legacy of Al Habib Pharmacy with the purposeful excellence of your brand, we will deliver unparalleled care to families across the Kingdom and achieve our shared business ambitions.';
+        var closingFontSize = 13;
+        var closingLineHeight = 18;
+        var closingMaxWidth = contentWidth - 120;
+        var closingLines = wrapText(closingMessage, closingFontSize, closingMaxWidth);
+        var closingBlockHeight = closingLines.length > 1 ? (closingLines.length - 1) * closingLineHeight : 0;
+        var targetCenterY = margin + (pageHeight - margin * 2) / 2;
+        var closingStartY = targetCenterY + closingBlockHeight / 2;
+        if (closingStartY > currentY - 12) {
+            closingStartY = currentY - 12;
+        }
+        var closingBottomLimit = margin + 32;
+        var closingLowestBaseline = closingStartY - closingBlockHeight;
+        if (closingLowestBaseline < closingBottomLimit) {
+            closingStartY += closingBottomLimit - closingLowestBaseline;
+        }
+        currentY = drawCenteredParagraphLines(
+            closingLines,
+            1,
+            closingFontSize,
+            heroCenterX,
+            closingStartY,
+            closingLineHeight,
+            colors.primary
+        );
+
+        for (var p = 0; p < pages.length; p += 1) {
+            switchToPage(p);
+            drawText('Page ' + (p + 1) + ' of ' + pages.length, 2, 10, margin + contentWidth - 96, margin - 18, colors.muted);
+        }
+
+        var encoder = new TextEncoder();
+        var contentBytesList = pages.map(function (pageStream) {
+            return encoder.encode(pageStream.join('\n'));
+        });
+
+        var buffers = [];
+        var currentOffset = 0;
+
+        var pushText = function (text) {
+            var data = encoder.encode(text);
+            buffers.push(data);
+            currentOffset += data.length;
+        };
+
+        var pushBinary = function (binary) {
+            buffers.push(binary);
+            currentOffset += binary.length;
+        };
+
+        var pageCount = pages.length;
+        var catalogId = 1;
+        var pagesId = 2;
+        var firstPageId = 3;
+        var fontBoldId = firstPageId + pageCount;
+        var fontRegularId = fontBoldId + 1;
+        var firstContentId = fontRegularId + 1;
+        var totalObjects = firstContentId + pageCount - 1;
+        var offsets = new Array(totalObjects + 1);
+        offsets[0] = 0;
+
+        pushText('%PDF-1.4\n');
+        offsets[catalogId] = currentOffset;
+        pushText(catalogId + ' 0 obj\n<< /Type /Catalog /Pages ' + pagesId + ' 0 R >>\nendobj\n');
+
+        var kids = [];
+        for (var kidIndex = 0; kidIndex < pageCount; kidIndex += 1) {
+            kids.push(firstPageId + kidIndex + ' 0 R');
+        }
+        offsets[pagesId] = currentOffset;
+        pushText(pagesId + ' 0 obj\n<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pageCount + ' >>\nendobj\n');
+
+        for (var pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
+            var pageObjId = firstPageId + pageIndex;
+            var contentObjId = firstContentId + pageIndex;
+            offsets[pageObjId] = currentOffset;
+            pushText(pageObjId + ' 0 obj\n<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pageWidth.toFixed(2) + ' ' + pageHeight.toFixed(2) + '] /Resources << /Font << /F1 ' + fontBoldId + ' 0 R /F2 ' + fontRegularId + ' 0 R >> >> /Contents ' + contentObjId + ' 0 R >>\nendobj\n');
+        }
+
+        offsets[fontBoldId] = currentOffset;
+        pushText(fontBoldId + ' 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n');
+        offsets[fontRegularId] = currentOffset;
+        pushText(fontRegularId + ' 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
+
+        for (var contentIndex = 0; contentIndex < pageCount; contentIndex += 1) {
+            var contentObjId = firstContentId + contentIndex;
+            var contentBytes = contentBytesList[contentIndex];
+            offsets[contentObjId] = currentOffset;
+            pushText(contentObjId + ' 0 obj\n<< /Length ' + contentBytes.length + ' >>\nstream\n');
+            pushBinary(contentBytes);
+            pushText('\nendstream\nendobj\n');
+        }
+
+        var xrefPosition = currentOffset;
+        pushText('xref\n0 ' + (totalObjects + 1) + '\n');
+        pushText('0000000000 65535 f \n');
+        for (var index = 1; index <= totalObjects; index += 1) {
+            var offset = offsets[index] || 0;
+            var offsetStr = offset.toString();
+            while (offsetStr.length < 10) {
+                offsetStr = '0' + offsetStr;
+            }
+            pushText(offsetStr + ' 00000 n \n');
+        }
+        pushText('trailer\n<< /Size ' + (totalObjects + 1) + ' /Root ' + catalogId + ' 0 R >>\nstartxref\n' + xrefPosition + '\n%%EOF');
+
+        var totalLength = 0;
+        for (var b = 0; b < buffers.length; b += 1) {
+            totalLength += buffers[b].length;
+        }
+
+        var merged = new Uint8Array(totalLength);
+        var position = 0;
+        for (var c = 0; c < buffers.length; c += 1) {
+            var buffer = buffers[c];
+            merged.set(buffer, position);
+            position += buffer.length;
+        }
+
+        return merged;
+    };
+
+    var updateSupplierName = function () {
+        var value = supplierNameInput.value.replace(/\s+/g, ' ').trim();
+        supplierNameDisplay.textContent = value || 'Valued Partner';
+    };
+
+    var downloadInvitationPdf = function () {
+        downloadButton.disabled = true;
+        downloadButton.classList.add('busy');
+        downloadButton.textContent = 'Preparing PDF...';
+
+        try {
+            var supplierName = supplierNameDisplay.textContent.trim() || 'Valued Partner';
+            var pdfBytes = createInvitationPdf(supplierName);
+            var safeName = sanitizeFileName(supplierName);
+            var blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'AlHabib_Supplier_Meeting_Invitation_' + safeName + '.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(function () {
+                URL.revokeObjectURL(url);
+            }, 1000);
+        } catch (error) {
+            console.error('PDF generation failed', error);
+            alert('Unable to generate the PDF. Please try again or use the print option instead.');
+        } finally {
+            downloadButton.disabled = false;
+            downloadButton.classList.remove('busy');
+            downloadButton.innerHTML = defaultDownloadMarkup;
+        }
+    };
+
+    supplierNameInput.addEventListener('input', updateSupplierName);
+    downloadButton.addEventListener('click', downloadInvitationPdf);
+    printButton.addEventListener('click', function () {
+        window.print();
+    });
+
+    updateSupplierName();
+})();
+</script>
+</body>
+</html>
