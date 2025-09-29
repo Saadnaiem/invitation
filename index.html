@@ -600,6 +600,102 @@ header {
     var invitationCard = document.getElementById('invitation-card');
     var defaultDownloadMarkup = downloadButton ? downloadButton.innerHTML : '';
 
+    var logoImageCache = null;
+    var logoImagePromise = null;
+
+    var loadLogoImage = function () {
+        if (logoImageCache) {
+            return Promise.resolve(logoImageCache);
+        }
+        if (logoImagePromise) {
+            return logoImagePromise;
+        }
+
+        var convertCanvasToBytes = function (canvas) {
+            return new Promise(function (resolve, reject) {
+                if (canvas.toBlob) {
+                    canvas.toBlob(function (blob) {
+                        if (!blob) {
+                            reject(new Error('Unable to encode logo canvas.'));
+                            return;
+                        }
+                        var reader = new FileReader();
+                        reader.onloadend = function () {
+                            if (!reader.result) {
+                                reject(new Error('Logo image buffer is empty.'));
+                                return;
+                            }
+                            resolve(new Uint8Array(reader.result));
+                        };
+                        reader.onerror = reject;
+                        reader.readAsArrayBuffer(blob);
+                    }, 'image/jpeg', 0.92);
+                } else {
+                    try {
+                        var dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                        var commaIndex = dataUrl.indexOf(',');
+                        var base64 = commaIndex >= 0 ? dataUrl.slice(commaIndex + 1) : dataUrl;
+                        var binaryString = atob(base64);
+                        var length = binaryString.length;
+                        var bytes = new Uint8Array(length);
+                        for (var i = 0; i < length; i += 1) {
+                            bytes[i] = binaryString.charCodeAt(i);
+                        }
+                        resolve(bytes);
+                    } catch (conversionError) {
+                        reject(conversionError);
+                    }
+                }
+            });
+        };
+
+        logoImagePromise = fetch('logo.png')
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch logo.png');
+                }
+                return response.blob();
+            })
+            .then(function (blob) {
+                return new Promise(function (resolve, reject) {
+                    var img = new Image();
+                    var objectUrl = URL.createObjectURL(blob);
+                    img.onload = function () {
+                        try {
+                            var canvas = document.createElement('canvas');
+                            canvas.width = img.naturalWidth || img.width;
+                            canvas.height = img.naturalHeight || img.height;
+                            var ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            convertCanvasToBytes(canvas)
+                                .then(function (bytes) {
+                                    logoImageCache = {
+                                        width: canvas.width,
+                                        height: canvas.height,
+                                        bytes: bytes
+                                    };
+                                    resolve(logoImageCache);
+                                })
+                                .catch(reject);
+                        } finally {
+                            URL.revokeObjectURL(objectUrl);
+                        }
+                    };
+                    img.onerror = function () {
+                        URL.revokeObjectURL(objectUrl);
+                        reject(new Error('Failed to load logo image data.'));
+                    };
+                    img.src = objectUrl;
+                });
+            })
+            .catch(function (error) {
+                console.warn('Logo image unavailable:', error);
+                return null;
+            });
+
+        return logoImagePromise;
+    };
+
     if (!supplierNameInput || !supplierNameDisplay || !downloadButton || !printButton || !invitationCard) {
         console.error('Invitation page initialization failed: missing required elements.');
         return;
@@ -653,11 +749,14 @@ header {
         return lines;
     };
 
-    var createInvitationPdf = function (supplierName) {
+    var createInvitationPdf = function (supplierName, assets) {
         var pageWidth = 595.28;
         var pageHeight = 841.89;
         var margin = 48;
         var contentWidth = pageWidth - margin * 2;
+
+        var logoAsset = assets && assets.logo && assets.logo.bytes ? assets.logo : null;
+        var logoResourceName = logoAsset ? 'ImLogo' : null;
 
         var colors = {
             primary: [0x24 / 255, 0x7e / 255, 0x38 / 255],
@@ -806,6 +905,13 @@ header {
             push('Q');
         };
 
+        var drawImageXObject = function (name, x, y, width, height) {
+            push('q');
+            push(width.toFixed(2) + ' 0 0 ' + height.toFixed(2) + ' ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' cm');
+            push('/' + name + ' Do');
+            push('Q');
+        };
+
         var drawText = function (text, fontRef, fontSize, x, y, color) {
             var fill = color || colors.text;
             setFillColor(fill);
@@ -909,8 +1015,40 @@ header {
         var initializePage = function () {
             drawRect(margin, margin, contentWidth, pageHeight - margin * 2, colors.surface, null);
             drawRect(margin, pageHeight - margin - headerHeight, contentWidth, headerHeight, colors.primary, null);
-            drawText('Al Habib Pharmacy — Mom & Baby Division', 1, 18, margin + 24, pageHeight - margin - 18, colors.white);
-            drawText('Baby Nutrition Department', 2, 12, margin + 24, pageHeight - margin - 34, colors.white);
+
+            var headerTextX = margin + 24;
+            if (logoAsset && logoResourceName && logoAsset.width > 0 && logoAsset.height > 0) {
+                var maxLogoHeight = headerHeight - 12;
+                var maxLogoWidth = contentWidth * 0.32;
+                var baseWidth = logoAsset.width;
+                var baseHeight = logoAsset.height;
+                var heightScale = maxLogoHeight / baseHeight;
+                var widthScale = maxLogoWidth / baseWidth;
+                var scale = Math.min(1, heightScale, widthScale);
+                if (!(scale > 0)) {
+                    scale = 1;
+                }
+                var displayWidth = baseWidth * scale;
+                var displayHeight = baseHeight * scale;
+                var logoX = margin + 20;
+                var logoY = pageHeight - margin - headerHeight + (headerHeight - displayHeight) / 2;
+                drawImageXObject(logoResourceName, logoX, logoY, displayWidth, displayHeight);
+                headerTextX = logoX + displayWidth + 18;
+            }
+
+            var headerTitle = 'Al Habib Pharmacy — Mom & Baby Division';
+            var headerSubtitle = 'Baby Nutrition Department';
+            var headerTitleSize = 18;
+            var headerSubtitleSize = 12;
+            var headerAvailableWidth = margin + contentWidth - headerTextX - 16;
+            while (approximateLineWidth(headerTitle, headerTitleSize) > headerAvailableWidth && headerTitleSize > 12) {
+                headerTitleSize -= 1;
+            }
+            while (approximateLineWidth(headerSubtitle, headerSubtitleSize) > headerAvailableWidth && headerSubtitleSize > 9) {
+                headerSubtitleSize -= 1;
+            }
+            drawText(headerTitle, 1, headerTitleSize, headerTextX, pageHeight - margin - 18, colors.white);
+            drawText(headerSubtitle, 2, headerSubtitleSize, headerTextX, pageHeight - margin - 34, colors.white);
             return pageHeight - margin - headerHeight - 12;
         };
 
@@ -1151,7 +1289,13 @@ header {
         var fontBoldId = firstPageId + pageCount;
         var fontRegularId = fontBoldId + 1;
         var firstContentId = fontRegularId + 1;
-        var totalObjects = firstContentId + pageCount - 1;
+        var nextObjectId = firstContentId + pageCount;
+        var logoImageObjId = null;
+        if (logoAsset && logoResourceName) {
+            logoImageObjId = nextObjectId;
+            nextObjectId += 1;
+        }
+        var totalObjects = nextObjectId - 1;
         var offsets = new Array(totalObjects + 1);
         offsets[0] = 0;
 
@@ -1170,13 +1314,25 @@ header {
             var pageObjId = firstPageId + pageIndex;
             var contentObjId = firstContentId + pageIndex;
             offsets[pageObjId] = currentOffset;
-            pushText(pageObjId + ' 0 obj\n<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pageWidth.toFixed(2) + ' ' + pageHeight.toFixed(2) + '] /Resources << /Font << /F1 ' + fontBoldId + ' 0 R /F2 ' + fontRegularId + ' 0 R >> >> /Contents ' + contentObjId + ' 0 R >>\nendobj\n');
+            var resourceParts = ['/Font << /F1 ' + fontBoldId + ' 0 R /F2 ' + fontRegularId + ' 0 R >>'];
+            if (logoImageObjId) {
+                resourceParts.push('/XObject << /' + logoResourceName + ' ' + logoImageObjId + ' 0 R >>');
+            }
+            var resourcesString = resourceParts.join(' ');
+            pushText(pageObjId + ' 0 obj\n<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pageWidth.toFixed(2) + ' ' + pageHeight.toFixed(2) + '] /Resources << ' + resourcesString + ' >> /Contents ' + contentObjId + ' 0 R >>\nendobj\n');
         }
 
         offsets[fontBoldId] = currentOffset;
         pushText(fontBoldId + ' 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n');
         offsets[fontRegularId] = currentOffset;
         pushText(fontRegularId + ' 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
+
+        if (logoImageObjId) {
+            offsets[logoImageObjId] = currentOffset;
+            pushText(logoImageObjId + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + logoAsset.width + ' /Height ' + logoAsset.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + logoAsset.bytes.length + ' >>\nstream\n');
+            pushBinary(logoAsset.bytes);
+            pushText('\nendstream\nendobj\n');
+        }
 
         for (var contentIndex = 0; contentIndex < pageCount; contentIndex += 1) {
             var contentObjId = firstContentId + contentIndex;
@@ -1226,29 +1382,39 @@ header {
         downloadButton.classList.add('busy');
         downloadButton.textContent = 'Preparing PDF...';
 
-        try {
-            var supplierName = supplierNameDisplay.textContent.trim() || 'Valued Partner';
-            var pdfBytes = createInvitationPdf(supplierName);
-            var safeName = sanitizeFileName(supplierName);
-            var blob = new Blob([pdfBytes], { type: 'application/pdf' });
-            var url = URL.createObjectURL(blob);
-            var link = document.createElement('a');
-            link.href = url;
-            link.download = 'AlHabib_Supplier_Meeting_Invitation_' + safeName + '.pdf';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(function () {
-                URL.revokeObjectURL(url);
-            }, 1000);
-        } catch (error) {
-            console.error('PDF generation failed', error);
-            alert('Unable to generate the PDF. Please try again or use the print option instead.');
-        } finally {
-            downloadButton.disabled = false;
-            downloadButton.classList.remove('busy');
-            downloadButton.innerHTML = defaultDownloadMarkup;
-        }
+        var supplierName = supplierNameDisplay.textContent.trim() || 'Valued Partner';
+
+        Promise.resolve()
+            .then(function () {
+                return loadLogoImage().catch(function (error) {
+                    console.warn('Proceeding without logo image for PDF:', error);
+                    return null;
+                });
+            })
+            .then(function (logoAsset) {
+                var pdfBytes = createInvitationPdf(supplierName, { logo: logoAsset });
+                var safeName = sanitizeFileName(supplierName);
+                var blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                var url = URL.createObjectURL(blob);
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = 'AlHabib_Supplier_Meeting_Invitation_' + safeName + '.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(function () {
+                    URL.revokeObjectURL(url);
+                }, 1000);
+            })
+            .catch(function (error) {
+                console.error('PDF generation failed', error);
+                alert('Unable to generate the PDF. Please try again or use the print option instead.');
+            })
+            .finally(function () {
+                downloadButton.disabled = false;
+                downloadButton.classList.remove('busy');
+                downloadButton.innerHTML = defaultDownloadMarkup;
+            });
     };
 
     supplierNameInput.addEventListener('input', updateSupplierName);
