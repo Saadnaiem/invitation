@@ -851,8 +851,11 @@ header {
             push(color[0].toFixed(3) + ' ' + color[1].toFixed(3) + ' ' + color[2].toFixed(3) + ' RG');
         };
 
-        var drawRect = function (x, y, width, height, fillColor, strokeColor) {
+        var drawRect = function (x, y, width, height, fillColor, strokeColor, strokeWidth) {
             push('q');
+            if (strokeColor && strokeWidth) {
+                push(strokeWidth.toFixed(2) + ' w');
+            }
             if (fillColor) {
                 setFillColor(fillColor);
             }
@@ -1014,7 +1017,7 @@ header {
         var headerHeight = 54;
         var initializePage = function () {
             drawRect(margin, margin, contentWidth, pageHeight - margin * 2, colors.surface, null);
-            drawRect(margin, pageHeight - margin - headerHeight, contentWidth, headerHeight, colors.primary, null);
+            drawRect(margin, pageHeight - margin - headerHeight, contentWidth, headerHeight, colors.white, colors.primary, 2.4);
 
             var headerTextX = margin + 24;
             if (logoAsset && logoResourceName && logoAsset.width > 0 && logoAsset.height > 0) {
@@ -1032,6 +1035,15 @@ header {
                 var displayHeight = baseHeight * scale;
                 var logoX = margin + 20;
                 var logoY = pageHeight - margin - headerHeight + (headerHeight - displayHeight) / 2;
+                var logoBgPadding = 6;
+                drawRect(
+                    logoX - logoBgPadding / 2,
+                    logoY - logoBgPadding / 2,
+                    displayWidth + logoBgPadding,
+                    displayHeight + logoBgPadding,
+                    colors.white,
+                    null
+                );
                 drawImageXObject(logoResourceName, logoX, logoY, displayWidth, displayHeight);
                 headerTextX = logoX + displayWidth + 18;
             }
@@ -1047,8 +1059,8 @@ header {
             while (approximateLineWidth(headerSubtitle, headerSubtitleSize) > headerAvailableWidth && headerSubtitleSize > 9) {
                 headerSubtitleSize -= 1;
             }
-            drawText(headerTitle, 1, headerTitleSize, headerTextX, pageHeight - margin - 18, colors.white);
-            drawText(headerSubtitle, 2, headerSubtitleSize, headerTextX, pageHeight - margin - 34, colors.white);
+            drawText(headerTitle, 1, headerTitleSize, headerTextX, pageHeight - margin - 18, colors.primary);
+            drawText(headerSubtitle, 2, headerSubtitleSize, headerTextX, pageHeight - margin - 34, colors.primary);
             return pageHeight - margin - headerHeight - 12;
         };
 
@@ -1081,9 +1093,13 @@ header {
             colors.primary
         );
 
-        var heroTextY = venueCardY - 24;
-        drawCenteredText('2026 Strategic Partnership Growth Plan meeting', 1, 18, heroTextY, colors.primary);
-        heroTextY -= 26;
+    var heroTextY = venueCardY - 24;
+    var heroTitleFontSize = 18;
+    var heroTitle = '2026 Strategic Partnership Growth Plan Meeting';
+    var heroTitleWidth = approximateLineWidth(heroTitle, heroTitleFontSize);
+    var heroTitleStartX = heroCenterX - heroTitleWidth / 2;
+    drawText(heroTitle, 1, heroTitleFontSize, heroTitleStartX, heroTextY, colors.primary);
+    heroTextY -= 26;
         var heroParagraphWidth = contentWidth - 96;
         var heroParagraphX = heroCenterX - heroParagraphWidth / 2;
         heroTextY = drawParagraph(
